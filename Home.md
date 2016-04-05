@@ -6,4 +6,5 @@ Using breadboard, researchers can rapidly design new experiments using a flexibl
 
 When an experiment is ready, an administrator can use breadboard to post a job to Amazon Mechanical Turk, an online crowdsourcing marketplace. Amazon Mechanical Turk provides us immediate access to a diverse pool of participants from around the world. Within minutes of posting the experiment we can gather a large group of participants to play the game.
 
+**Video:**
 [![breadboard Intro Video](http://img.youtube.com/vi/FQgb9F_jngg/0.jpg)](http://www.youtube.com/watch?v=FQgb9F_jngg)
