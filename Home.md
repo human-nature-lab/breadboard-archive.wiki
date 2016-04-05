@@ -1,5 +1,3 @@
-![breadboard logo](https://github.com/human-nature-lab/breadboard/wiki/images/breadboard_blue_on_white.png)
-
 ##breadboard is a software platform for developing and conducting experiments on networks using online participants.
 
 In fields as diverse as computational sociology, behavioral economics, and social psychology, researchers conduct experiments where they place participants in networks of their own design, with rules of interactions of their own devising, in order to play repeated games where participants' actions affect others they are connected with.
