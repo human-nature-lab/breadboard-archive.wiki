@@ -7,4 +7,5 @@
 4. Launch a web browser and navigate to http://localhost:9000
 
 **Video:**
+
 [![breadboard Intro Video](http://img.youtube.com/vi/rZTlROeZn_w/0.jpg)](http://www.youtube.com/watch?v=rZTlROeZn_w)
