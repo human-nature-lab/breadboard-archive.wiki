@@ -4,3 +4,5 @@
   - [[The Script Dialog|The-Script-Dialog]]
   - [[The Parameters Dialog|The-Parameters-Dialog]]
   - [[The Steps Dialog|The-Steps-Dialog]]
+- [[Release History|Release-History]]
+- [[License|License]]
