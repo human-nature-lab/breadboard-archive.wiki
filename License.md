@@ -1,5 +1,3 @@
-## License
-
 Research And Educational Purposes Software License Agreement 
 ------------------------------------------------------------
 (For Non-Profit Academic and/or Research Institutions)
