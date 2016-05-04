@@ -25,3 +25,9 @@ To install the JDK7, download the installer from here:
 If both JDK7 and JDK8 are installed, you can switch to JDK7 with the following command:
 
   + ```export JAVA_HOME=$(/usr/libexec/java_home -v 1.7)```
+
+#### I found a bug! How do I go about reporting the issue?
+
+Please report any issues you find using the GitHub issue tracker here:
+
+  + https://github.com/human-nature-lab/breadboard/issues
