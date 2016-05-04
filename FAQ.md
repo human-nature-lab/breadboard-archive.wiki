@@ -20,8 +20,8 @@ You need to install version 7 of the Java Development Kit (JDK7), breadboard doe
 
 To install the JDK7, download the installer from here:
 
-  [http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html]
+  + http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html
 
 If both JDK7 and JDK8 are installed, you can switch to JDK7 with the following command:
 
-  ```export JAVA_HOME=$(/usr/libexec/java_home -v 1.7)```
+  + ```export JAVA_HOME=$(/usr/libexec/java_home -v 1.7)```
