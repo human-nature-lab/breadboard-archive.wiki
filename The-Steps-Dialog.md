@@ -2,11 +2,16 @@
 
 When you create a new experiment, there are three default steps:
 
-- InitStep: 
-    This step is run when the Run button is clicked or, in the case of an AMT experiment, automatically when the HIT lifetime + tutorial time has elapsed. This step should be used to set up the experiment once all the subjects have joined.   
-- OnJoinStep
+- **InitStep**: 
+
+    This step is run when the Run button is clicked or, in the case of an AMT experiment, automatically when the HIT lifetime + tutorial time has elapsed. This step should be used to set up and start the experiment once all the subjects have joined.   
+
+- **OnJoinStep**:
+
     This step is run when the participants join the game, the run closure is passed the participant's ID which can be used to access the participant's node. This step should be used to set up tasks you want the participants to complete while they are waiting for all participants to gather.
-- OnLeaveStep
+
+- **OnLeaveStep**:
+
     This step is run when nodes are removed from the graph.
 
 Each step consists of a run closure and a done closure:
