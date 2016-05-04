@@ -1,4 +1,5 @@
 - [[Home|Home]]
+- [[Frequently Asked Questions|FAQ]]
 - [[Installation|Installation]]
 - **Dialogs**
   - [[The Script Dialog|The-Script-Dialog]]
