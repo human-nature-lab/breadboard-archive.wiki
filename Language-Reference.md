@@ -35,6 +35,7 @@ The collection of edges in the graph
   - **a**: The PlayerAction object, must be ```a```
   - **n**: Number of AI players to add to the graph with random behavior, by default
   - **behavior**: (optional) A closure that is run when the AI player has a choice to make
+
 ###### Example
 ```groovy
 def aiBehavior = { ai->
