@@ -16,10 +16,11 @@ g.V.each { v->
 }
 ```
 
+-------------------------------------------------
+
 ##### g.E
 
 The collection of edges in the graph
-
 
 #### Methods
 -------------------------------------------------
@@ -28,6 +29,8 @@ The collection of edges in the graph
 
 ###### Parameters
   - **n**: Number of vertices to add to the graph
+
+-------------------------------------------------
 
 ##### g.addAI(a, n, [behavior])
 
@@ -50,6 +53,8 @@ def aiBehavior = { ai->
 // Add 20 AI players using the defined behavior
 a.addAI(a, 20, aiBehavior)
 ```
+
+-------------------------------------------------
 
 ### Player Actions
 The player actions object is represented by the global object ```a```. The player actions object is used to assign choices to players and record experiment data.
@@ -91,6 +96,8 @@ g.V.each { v->
 }
 ```
 
+-------------------------------------------------
+
 ##### a.addEvent(eventName, data)
 Record an event in the experiment data not associated with a player action.
 
@@ -108,3 +115,5 @@ a.addEvent("GameParameters",
 	 "nRounds":nRounds]
 )
 ```
+
+-------------------------------------------------
