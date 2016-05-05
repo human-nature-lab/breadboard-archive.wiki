@@ -3,6 +3,7 @@ In scripts, the graph is represented by the global object, ```g```. The graph is
 
 #### Properties
 -------------------------------------------------
+
 ##### g.V
 
 The collection of vertices in the graph
@@ -14,19 +15,20 @@ g.V.each { v->
   v.score = 100
 }
 ```
--------------------------------------------------
+
 ##### g.E
 
 The collection of edges in the graph
--------------------------------------------------
+
 
 #### Methods
 -------------------------------------------------
+
 ##### g.addVertices(n)
 
 ###### Parameters
   - **n**: Number of vertices to add to the graph
--------------------------------------------------
+
 ##### g.addAI(a, n, [behavior])
 
 ###### Parameters
@@ -53,6 +55,7 @@ The player actions object is represented by the global object ```a```. The playe
 
 #### Methods
 -------------------------------------------------
+
 ##### a.add(player, [optional: init], choice, [optional: choice2, choice3, ....])
 
 ###### Parameters
@@ -86,6 +89,7 @@ g.V.each { v->
 	)
 }
 ```
+
 ##### a.addEvent(eventName, data)
 Record an event in the experiment data not associated with a player action.
 
