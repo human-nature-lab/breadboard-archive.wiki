@@ -1,3 +1,71 @@
+### Content
+The content object is represented by the global object ```c```. The content object is used to retrieve content entered using the Content dialog for display to clients.
+
+#### Methods
+
+##### c.get(contentId[, optional: fill_0, fill_1, ...])
+
+###### Parameters
+  - **contentId**: A string that matches the name of the tab in the Content dialog
+  - **fill_n**: (optional) One or more values with string representations. If provided, each value will replace ```{n}``` in the content where ```n``` is an integer starting from 0 that matches the position of the fill parameter 
+
+###### Example
+Given content within a "Tutorial" tab with the following HTML value:
+
+```html
+<p>
+  Each round you may make the choice to contribute {0} points for 
+  each player you are connected with to award them {1} points.
+</p>
+```
+
+```groovy
+// Display tutorial text to each client 
+// Fill in the co and po parameters in the content
+g.V.each { v->
+	v.text = c.get("Tutorial", coc, po)
+}
+```
+
+If the coc parameter is set to 50 and the po parameter is set to 100 the following text would be displayed:
+
+```text
+Each round you may make the choice to contribute 50 points for 
+each player you are connected with to award them 100 points.
+```
+
+-------------------------------------------------
+
+### Edge
+Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set properties of the edge or access the following properties. In these examples, we have named the edge ```e```.
+
+#### Properties
+
+##### e.bothV
+A collection consisting of both vertices connected to the edge
+
+##### e.inV
+The head vertex connected to the edge
+
+##### e.outV
+The tail vertex connected to the edge
+
+##### e.randV
+This property returns a random vertex connected to the edge
+
+#### Properties
+
+##### e.private(v, key, value)
+This method sets a property of the edge that is visible only to one of the two vertices connected to the edge. This private property overrides a public property of the same name.
+
+###### Parameters
+  - **v**: The vertex to whom the private property is visible
+  - **key**: A string representing the property's name
+  - **value**: The value of the private property
+
+
+-------------------------------------------------
+
 ### Graph
 In scripts, the graph is represented by the global object, ```g```. The graph is an in-memory [Blueprints TinkerGraph](https://github.com/tinkerpop/blueprints/wiki) and all methods as described in the [JavaDoc](http://www.tinkerpop.com/docs/javadocs/blueprints/2.6.0/) are available. The most commonly used methods and properties of the ```g``` object, including those added by breadboard, are listed below.
 
@@ -21,11 +89,6 @@ The collection of edges in the graph
 
 #### Methods
 
-##### g.addVertices(n)
-
-###### Parameters
-  - **n**: Number of vertices to add to the graph
-
 ##### g.addAI(a, n, [behavior])
 
 ###### Parameters
@@ -47,6 +110,45 @@ def aiBehavior = { ai->
 // Add 20 AI players using the defined behavior
 a.addAI(a, 20, aiBehavior)
 ```
+
+##### g.addVertices(n)
+
+###### Parameters
+  - **n**: Number of vertices to add to the graph
+
+##### g.empty()
+
+This method removes all edges and vertices from the graph. Note: This does not drop players from the game. A removed player will be added to the graph when they refresh their browser window and the onJoinStep will be run again.
+
+##### g.getEdge(v1, v2)
+
+This method returns a vertex as identified by the provided ID or null if no vertex exists.
+
+###### Parameters
+  - **v1, v2**: Two vertices, as returned by g.getVertex, that are connected by an edge 
+
+##### g.getVertex(id)
+
+This method returns a vertex as identified by the provided ID or null if no vertex exists.
+
+###### Parameters
+  - **id**: The unique ID identifying the vertex in the graph
+
+##### g.hasEdge(v1, v2)
+
+This method returns true if there is an edge that connects the vertices provided or false otherwise. 
+
+###### Parameters
+  - **v1, v2**: Two vertices, as returned by g.getVertex, that are members of the graph ```g```
+
+##### g.removeEdges([optional: v])
+
+If a vertex, ```v``` is provided, this method removes the edges connected to the given vertex; otherwise, this method removes all edges in the graph. 
+
+##### g.removeVertices()
+
+This method removes all vertices in the graph. Note: This method does not handle dropping players from a game (see ```g.empty()```).
+
 
 -------------------------------------------------
 
@@ -107,42 +209,67 @@ a.addEvent("GameParameters",
 )
 ```
 
--------------------------------------------------
+##### a.empty()
+Remove all assigned player actions
 
-### Content
-The content object is represented by the global object ```c```. The content object is used to retrieve content entered using the Content dialog for display to clients.
-
-#### Methods
-
-##### c.get(contentId[, optional: fill_0, fill_1, ...])
+##### a.remove(v)
+Remove all player actions assigned to vertex ```v```
 
 ###### Parameters
-  - **contentId**: A string that matches the name of the tab in the Content dialog
-  - **fill_n**: (optional) One or more values with string representations. If provided, each value will replace ```{n}``` in the content where ```n``` is an integer starting from 0 that matches the position of the fill parameter 
+  - **v**: A vertex as returned by g.getVertex(id) 
+
+
+-------------------------------------------------
+
+### Random
+This is an instance of java.util.Random that can be accessed using the global variable ```r```
+
+#### Methods
+In addition to the methods describe below, all methods listed [here](https://docs.oracle.com/javase/7/docs/api/java/util/Random.html) are available
+
+##### r.nextInt(n)
+Returns a pseudorandom integer value between 0 and n-1
+
+##### r.nextDouble()
+Returns a pseudorandom double value between 0.0 and 1.0
+
+-------------------------------------------------
+
+### Vertex
+Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set properties of the vertex or use the following methods. In these examples, we have named the vertex ```v```.
+
+#### Properties
+
+##### v.bothE
+
+The collection of edges connected to the vertex ```v```
+
+##### v.neighbors
+
+The collection of vertices who are connected to the vertex ```v``` 
 
 ###### Example
-Given content within a "Tutorial" tab with the following HTML value:
-
-```html
-<p>
-  Each round you may make the choice to contribute {0} points for 
-  each player you are connected with to award them {1} points.
-</p>
-```
-
 ```groovy
-// Display tutorial text to each client 
-// Fill in the co and po parameters in the content
-g.V.each { v->
-	v.text = c.get("Tutorial", coc, po)
-}
+  // Add 100 points to the score of each vertex connected to the player
+  v.neighbors.each { n->
+	  n.score += 100
+	}
 ```
 
-If the coc parameter is set to 50 and the po parameter is set to 100 the following text would be displayed:
+##### v.private
 
-```
-Each round you may make the choice to contribute 50 points for 
-each player you are connected with to award them 100 points.
+A map of properties that are visible only to the owning vertex. These properties override public properties of the same name.
+
+###### Example
+```groovy
+  // Set the public property isSpy equal to false for all vertices
+  g.V.each { v->
+	  v.isSpy = false
+	}
+  // pick a random vertex
+	def spy = g.shuffle.V[0] 
+	// set the private isSpy property of the vertex to true
+	spy.private.isSpy = true
 ```
 
 -------------------------------------------------

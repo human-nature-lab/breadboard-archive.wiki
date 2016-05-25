@@ -10,9 +10,9 @@ To add a parameter to your experiment:
   * Text -> [String](https://docs.oracle.com/javase/7/docs/api/java/lang/String.html)
   * Boolean -> [Boolean](https://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html) 
 4. If you choose Integer/Decimal, you can set a minimum and maximum value (*Note: Although stored with the parameter, these limits are not currently enforced*)
-5. Set the default value for the parameter (for a Boolean type, this should be true or false)
+5. Set the default value for the parameter (for a Boolean type, this should be ```true``` or ```false```)
 6. Enter a short description, this will be displayed beside the parameter in the launch dialog
-7. Click the '+' button to add the parameter
+7. Click the ```+``` button to add the parameter
 
 ![The Parameters Dialog](https://github.com/human-nature-lab/breadboard/wiki/images/the-parameters-dialog.png)
 
