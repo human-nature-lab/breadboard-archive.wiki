@@ -1,8 +1,6 @@
 ### Graph
 In scripts, the graph is represented by the global object, ```g```. The graph is an in-memory [Blueprints TinkerGraph](https://github.com/tinkerpop/blueprints/wiki) and all methods as described in the [JavaDoc](http://www.tinkerpop.com/docs/javadocs/blueprints/2.6.0/) are available. The most commonly used methods and properties of the ```g``` object, including those added by breadboard, are listed below.
 
--------------------------------------------------
-
 #### Properties
 
 ##### g.V
@@ -17,13 +15,9 @@ g.V.each { v->
 }
 ```
 
--------------------------------------------------
-
 ##### g.E
 
 The collection of edges in the graph
-
--------------------------------------------------
 
 #### Methods
 
@@ -31,8 +25,6 @@ The collection of edges in the graph
 
 ###### Parameters
   - **n**: Number of vertices to add to the graph
-
--------------------------------------------------
 
 ##### g.addAI(a, n, [behavior])
 
@@ -60,8 +52,6 @@ a.addAI(a, 20, aiBehavior)
 
 ### Player Actions
 The player actions object is represented by the global object ```a```. The player actions object is used to assign choices to players and record experiment data.
-
--------------------------------------------------
 
 #### Methods
 
@@ -99,8 +89,6 @@ g.V.each { v->
 }
 ```
 
--------------------------------------------------
-
 ##### a.addEvent(eventName, data)
 Record an event in the experiment data not associated with a player action.
 
@@ -123,8 +111,6 @@ a.addEvent("GameParameters",
 
 ### Content
 The content object is represented by the global object ```c```. The content object is used to retrieve content entered using the Content dialog for display to clients.
-
--------------------------------------------------
 
 #### Methods
 
