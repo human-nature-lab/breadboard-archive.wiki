@@ -117,3 +117,36 @@ a.addEvent("GameParameters",
 ```
 
 -------------------------------------------------
+
+### Content
+The content object is represented by the global object ```c```. The content object is used to retrieve content entered using the Content dialog for display to clients.
+
+#### Methods
+-------------------------------------------------
+
+##### c.get(contentId[, optional: fill_0, fill_1, ...])
+
+###### Parameters
+  - **contentId**: A string that matches the name of the tab in the Content dialog
+  - **fill_n**: (optional) One or more values with string representations. If provided, each value will replace ```{n}``` in the content where ```n``` is an integer starting from 0 that matches the position of the fill parameter 
+
+###### Example
+Given content within a "Tutorial" tab with the following HTML value:
+
+```html
+<p>Each round you may make the choice to contribute {0} points for each player you are connected with to award them {1} points.</p>
+```
+
+```groovy
+// Display tutorial text to each client 
+// Fill in the co and po parameters in the content
+g.V.each { v->
+	v.text = c.get("Tutorial", coc, po)
+}
+```
+
+If the coc parameter is set to 50 and the po parameter is set to 100 the following text would be displayed:
+
+```
+Each round you may make the choice to contribute 50 points for each player you are connected with to award them 100 points.
+```

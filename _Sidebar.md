@@ -6,6 +6,7 @@
   - [[The Parameters Dialog|The-Parameters-Dialog]]
   - [[The Steps Dialog|The-Steps-Dialog]]
 - **Scripting**
+  - [[Language Reference|Language-Reference]]
   - [[Graph Algorithms|Graph-Algorithms]]
 - [[Release History|Release-History]]
 - [[License|License]]
