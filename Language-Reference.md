@@ -1,5 +1,5 @@
 ### Content
-The content object is represented by the global object ```c```. The content object is used to retrieve content entered using the Content dialog for display to clients.
+The content object is represented by the global object ```c```. The content object is used to retrieve html entered using the Content dialog.
 
 #### Methods
 
@@ -21,7 +21,7 @@ Given content within a "Tutorial" tab with the following HTML value:
 
 ```groovy
 // Display tutorial text to each client 
-// Fill in the co and po parameters in the content
+// Fill in the coc and po parameters in the content
 g.V.each { v->
 	v.text = c.get("Tutorial", coc, po)
 }
@@ -37,7 +37,7 @@ each player you are connected with to award them 100 points.
 -------------------------------------------------
 
 ### Edge
-Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set properties of the edge or access the following properties. In these examples, we have named the edge ```e```.
+Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set custom properties of the edge or access the following defined properties and methods. In these examples, we have assigned an edge to the variable ```e```.
 
 #### Properties
 
@@ -53,7 +53,7 @@ The tail vertex connected to the edge
 ##### e.randV
 This property returns a random vertex connected to the edge
 
-#### Properties
+#### Methods
 
 ##### e.private(v, key, value)
 This method sets a property of the edge that is visible only to one of the two vertices connected to the edge. This private property overrides a public property of the same name.
@@ -118,7 +118,7 @@ a.addAI(a, 20, aiBehavior)
 
 ##### g.empty()
 
-This method removes all edges and vertices from the graph. Note: This does not drop players from the game. A removed player will be added to the graph when they refresh their browser window and the onJoinStep will be run again.
+This method removes all edges and vertices from the graph. Note: This does not drop players from the game. A removed vertex will be re-added to the graph when a player refreshes their browser window (this will cause the onJoinStep to be run again).
 
 ##### g.getEdge(v1, v2)
 
@@ -136,7 +136,7 @@ This method returns a vertex as identified by the provided ID or null if no vert
 
 ##### g.hasEdge(v1, v2)
 
-This method returns true if there is an edge that connects the vertices provided or false otherwise. 
+This method returns ```true``` if there is an edge that connects the vertices provided or ```false``` otherwise. 
 
 ###### Parameters
   - **v1, v2**: Two vertices, as returned by g.getVertex, that are members of the graph ```g```
@@ -236,24 +236,24 @@ Returns a pseudorandom double value between 0.0 and 1.0
 -------------------------------------------------
 
 ### Vertex
-Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set properties of the vertex or use the following methods. In these examples, we have named the vertex ```v```.
+Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set custom properties or access the following defined methods. In these examples, we have assigned ther vertex to the variable ```v```.
 
 #### Properties
 
 ##### v.bothE
 
-The collection of edges connected to the vertex ```v```
+The collection of edges connected to the vertex 
 
 ##### v.neighbors
 
-The collection of vertices who are connected to the vertex ```v``` 
+The collection of vertices who are connected by edges to the vertex 
 
 ###### Example
 ```groovy
-  // Add 100 points to the score of each vertex connected to the player
-  v.neighbors.each { n->
-	  n.score += 100
-	}
+// Add 100 points to the score of each vertex connected to the player
+v.neighbors.each { n->
+	n.score += 100
+}
 ```
 
 ##### v.private
@@ -262,14 +262,14 @@ A map of properties that are visible only to the owning vertex. These properties
 
 ###### Example
 ```groovy
-  // Set the public property isSpy equal to false for all vertices
-  g.V.each { v->
-	  v.isSpy = false
-	}
-  // pick a random vertex
-	def spy = g.shuffle.V[0] 
-	// set the private isSpy property of the vertex to true
-	spy.private.isSpy = true
+// Set the public property isSpy equal to false for all vertices
+g.V.each { v->
+	v.isSpy = false
+}
+// pick a random vertex
+def spy = g.shuffle.V[0] 
+// set the private isSpy property of the vertex to true
+spy.private.isSpy = true
 ```
 
 -------------------------------------------------
