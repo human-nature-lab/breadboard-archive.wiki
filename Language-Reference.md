@@ -1,10 +1,10 @@
 ###Table of Contents
 - [Actions (```a```)](#actions)
 - [Content (```c```)](#content)
-- [Edge](#edge)
 - [Graph (```g```)](#graph)
+  - [Edge](#edge)
+  - [Vertex](#vertex)
 - [Random (```r```)](#random)
-- [Vertex](#vertex)
 
 -------------------------------------------------
 
@@ -114,34 +114,6 @@ each player you are connected with to award them 100 points.
 
 -------------------------------------------------
 
-### <a name="edge">Edge</a>
-Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set custom properties of the edge or access the following defined properties and methods. In these examples, we have assigned an edge to the variable ```e```.
-
-#### Properties
-
-##### e.bothV
-A collection consisting of both vertices connected to the edge
-
-##### e.inV
-The head vertex connected to the edge
-
-##### e.outV
-The tail vertex connected to the edge
-
-##### e.randV
-This property returns a random vertex connected to the edge
-
-#### Methods
-
-##### e.private(v, key, value)
-This method sets a property of the edge that is visible only to one of the two vertices connected to the edge. This private property overrides a public property of the same name.
-
-###### Parameters
-  - **v**: The vertex to whom the private property is visible
-  - **key**: A string representing the property's name
-  - **value**: The value of the private property
-
--------------------------------------------------
 
 ### <a name="graph">Graph</a>
 In scripts, the graph is represented by the global object, ```g```. The graph is an in-memory [Blueprints TinkerGraph](https://github.com/tinkerpop/blueprints/wiki) and all methods as described in the [JavaDoc](http://www.tinkerpop.com/docs/javadocs/blueprints/2.6.0/) are available. The most commonly used methods and properties of the ```g``` object, including those added by breadboard, are listed below.
@@ -226,24 +198,35 @@ If a vertex, ```v``` is provided, this method removes the edges connected to the
 
 This method removes all vertices in the graph. Note: This method does not handle dropping players from a game (see ```g.empty()```).
 
--------------------------------------------------
+### <a name="edge">Edge</a>
+Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set custom properties of the edge or access the following defined properties and methods. In these examples, we have assigned an edge to the variable ```e```.
 
-### <a name="random">Random</a>
-This is an instance of java.util.Random that can be accessed using the global variable ```r```
+#### Properties
+
+##### e.bothV
+A collection consisting of both vertices connected to the edge
+
+##### e.inV
+The head vertex connected to the edge
+
+##### e.outV
+The tail vertex connected to the edge
+
+##### e.randV
+This property returns a random vertex connected to the edge
 
 #### Methods
-In addition to the methods describe below, all methods listed [here](https://docs.oracle.com/javase/7/docs/api/java/util/Random.html) are available
 
-##### r.nextInt(n)
-Returns a pseudorandom integer value between 0 and n-1
+##### e.private(v, key, value)
+This method sets a property of the edge that is visible only to one of the two vertices connected to the edge. This private property overrides a public property of the same name.
 
-##### r.nextDouble()
-Returns a pseudorandom double value between 0.0 and 1.0
-
--------------------------------------------------
+###### Parameters
+  - **v**: The vertex to whom the private property is visible
+  - **key**: A string representing the property's name
+  - **value**: The value of the private property
 
 ### <a name="vertex">Vertex</a>
-Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set custom properties or access the following defined methods. In these examples, we have assigned ther vertex to the variable ```v```.
+Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set custom properties or access the following defined properties. In these examples, we have assigned ther vertex to the variable ```v```.
 
 #### Properties
 
@@ -278,5 +261,19 @@ def spy = g.V.shuffle.next()
 // set the private isSpy property of the vertex to true
 spy.private.isSpy = true
 ```
+
+-------------------------------------------------
+
+### <a name="random">Random</a>
+This is an instance of java.util.Random that can be accessed using the global variable ```r```
+
+#### Methods
+In addition to the methods describe below, all methods listed [here](https://docs.oracle.com/javase/7/docs/api/java/util/Random.html) are available
+
+##### r.nextInt(n)
+Returns a pseudorandom integer value between 0 and n-1
+
+##### r.nextDouble()
+Returns a pseudorandom double value between 0.0 and 1.0
 
 -------------------------------------------------
