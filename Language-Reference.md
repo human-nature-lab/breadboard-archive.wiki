@@ -267,7 +267,7 @@ g.V.each { v->
 	v.isSpy = false
 }
 // pick a random vertex
-def spy = g.shuffle.V[0] 
+def spy = g.V.shuffle.next() 
 // set the private isSpy property of the vertex to true
 spy.private.isSpy = true
 ```
