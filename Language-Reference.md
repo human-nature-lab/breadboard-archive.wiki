@@ -1,4 +1,14 @@
-### Content
+###Table of Contents
+- [Content (```c```)](#content)
+- [Edge](#edge)
+- [Graph (```g```)](#graph)
+- [Player Actions (```a```)](#actions)
+- [Random (```r```)](#random)
+- [Vertex](#vertex)
+
+-------------------------------------------------
+
+### <a name="content">Content</a>
 The content object is represented by the global object ```c```. The content object is used to retrieve html entered using the Content dialog.
 
 #### Methods
@@ -36,7 +46,7 @@ each player you are connected with to award them 100 points.
 
 -------------------------------------------------
 
-### Edge
+### <a name="edge">Edge</a>
 Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set custom properties of the edge or access the following defined properties and methods. In these examples, we have assigned an edge to the variable ```e```.
 
 #### Properties
@@ -66,7 +76,7 @@ This method sets a property of the edge that is visible only to one of the two v
 
 -------------------------------------------------
 
-### Graph
+### <a name="graph">Graph</a>
 In scripts, the graph is represented by the global object, ```g```. The graph is an in-memory [Blueprints TinkerGraph](https://github.com/tinkerpop/blueprints/wiki) and all methods as described in the [JavaDoc](http://www.tinkerpop.com/docs/javadocs/blueprints/2.6.0/) are available. The most commonly used methods and properties of the ```g``` object, including those added by breadboard, are listed below.
 
 #### Properties
@@ -152,7 +162,7 @@ This method removes all vertices in the graph. Note: This method does not handle
 
 -------------------------------------------------
 
-### Player Actions
+### <a name="actions">Player Actions</a>
 The player actions object is represented by the global object ```a```. The player actions object is used to assign choices to players and record experiment data.
 
 #### Methods
@@ -221,7 +231,7 @@ Remove all player actions assigned to vertex ```v```
 
 -------------------------------------------------
 
-### Random
+### <a name="random">Random</a>
 This is an instance of java.util.Random that can be accessed using the global variable ```r```
 
 #### Methods
@@ -235,7 +245,7 @@ Returns a pseudorandom double value between 0.0 and 1.0
 
 -------------------------------------------------
 
-### Vertex
+### <a name="vertex">Vertex</a>
 Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set custom properties or access the following defined methods. In these examples, we have assigned ther vertex to the variable ```v```.
 
 #### Properties
