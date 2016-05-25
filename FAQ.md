@@ -26,6 +26,14 @@ If both JDK7 and JDK8 are installed, you can switch to JDK7 with the following c
 
   + ```export JAVA_HOME=$(/usr/libexec/java_home -v 1.7)```
 
+#### When launching breadboard on a Windows PC, I get a ```Not a valid Play application``` error.
+
+This is a known issue with the batch file included with breadboard v2.2.3. 
+
+To launch breadboard, open a command prompt and run: 
+
+```java -cp "./lib/*;" play.core.server.NettyServer .```
+
 #### I found a bug! How do I go about reporting the issue?
 
 Please report any issues you find using the GitHub issue tracker here:
