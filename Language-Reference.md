@@ -1,8 +1,9 @@
 ### Graph
 In scripts, the graph is represented by the global object, ```g```. The graph is an in-memory [Blueprints TinkerGraph](https://github.com/tinkerpop/blueprints/wiki) and all methods as described in the [JavaDoc](http://www.tinkerpop.com/docs/javadocs/blueprints/2.6.0/) are available. The most commonly used methods and properties of the ```g``` object, including those added by breadboard, are listed below.
 
-#### Properties
 -------------------------------------------------
+
+#### Properties
 
 ##### g.V
 
@@ -22,8 +23,9 @@ g.V.each { v->
 
 The collection of edges in the graph
 
-#### Methods
 -------------------------------------------------
+
+#### Methods
 
 ##### g.addVertices(n)
 
@@ -59,8 +61,9 @@ a.addAI(a, 20, aiBehavior)
 ### Player Actions
 The player actions object is represented by the global object ```a```. The player actions object is used to assign choices to players and record experiment data.
 
-#### Methods
 -------------------------------------------------
+
+#### Methods
 
 ##### a.add(player, [optional: init], choice, [optional: choice2, choice3, ....])
 
@@ -121,8 +124,9 @@ a.addEvent("GameParameters",
 ### Content
 The content object is represented by the global object ```c```. The content object is used to retrieve content entered using the Content dialog for display to clients.
 
-#### Methods
 -------------------------------------------------
+
+#### Methods
 
 ##### c.get(contentId[, optional: fill_0, fill_1, ...])
 
@@ -134,7 +138,10 @@ The content object is represented by the global object ```c```. The content obje
 Given content within a "Tutorial" tab with the following HTML value:
 
 ```html
-<p>Each round you may make the choice to contribute {0} points for each player you are connected with to award them {1} points.</p>
+<p>
+  Each round you may make the choice to contribute {0} points for 
+  each player you are connected with to award them {1} points.
+</p>
 ```
 
 ```groovy
@@ -148,5 +155,8 @@ g.V.each { v->
 If the coc parameter is set to 50 and the po parameter is set to 100 the following text would be displayed:
 
 ```
-Each round you may make the choice to contribute 50 points for each player you are connected with to award them 100 points.
+Each round you may make the choice to contribute 50 points for 
+each player you are connected with to award them 100 points.
 ```
+
+-------------------------------------------------
