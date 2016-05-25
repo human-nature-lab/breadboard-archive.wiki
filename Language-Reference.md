@@ -1,10 +1,78 @@
 ###Table of Contents
+- [Actions (```a```)](#actions)
 - [Content (```c```)](#content)
 - [Edge](#edge)
 - [Graph (```g```)](#graph)
-- [Player Actions (```a```)](#actions)
 - [Random (```r```)](#random)
 - [Vertex](#vertex)
+
+-------------------------------------------------
+
+### <a name="actions">Actions</a>
+The player actions object is represented by the global object ```a```. The player actions object is used to assign choices to players and record experiment data.
+
+#### Methods
+
+##### a.add(player, [optional: init], choice, [optional: choice2, choice3, ....])
+
+###### Parameters
+  - **player**: The vertex, player, in the graph who is making this choice 
+  - **init**: (optional) A closure that is run when this choice or choices are displayed
+  - **choice**: A map with the following key/value pairs:
+    - name: The label placed on the button 
+    - result: A closure that is run when the player clicks this button
+    - event: (optional) The event to record in the experiment data if this choice is made, a map with the following key/value pairs:
+      - name: A string identifying the event in the data
+      - data: A map with one or more key-value pairs
+    - class: (optional) A HTML class to apply to the button, allows for styling with CSS
+
+###### Example
+```groovy
+// Add the choices to cooperate or defect to each player in the graph
+g.V.each { v->
+  a.add(v, 
+    [name: "Cooperate",
+		 result: {
+		   v.cooperation = 1
+			 v.score -= coc * v.neighbors.count()
+			 v.neighbors.each { n->
+			   n.score += po
+			 }
+		}],
+		[name: "Defect",
+		 result: {
+		   v.cooperation = -1
+		}]
+	)
+}
+```
+
+##### a.addEvent(eventName, data)
+Record an event in the experiment data not associated with a player action.
+
+###### Parameters
+  - **eventName**: A string identifying the event in the data
+  - **data**: A map with one or more key-value pairs
+
+###### Example
+```groovy
+// Record the experiment's initial parameters in the data
+a.addEvent("GameParameters", 
+  ["coc":coc,
+	 "po":po,
+	 "initScore":initScore,
+	 "nRounds":nRounds]
+)
+```
+
+##### a.empty()
+Remove all assigned player actions
+
+##### a.remove(v)
+Remove all player actions assigned to vertex ```v```
+
+###### Parameters
+  - **v**: A vertex as returned by g.getVertex(id) 
 
 -------------------------------------------------
 
@@ -72,7 +140,6 @@ This method sets a property of the edge that is visible only to one of the two v
   - **v**: The vertex to whom the private property is visible
   - **key**: A string representing the property's name
   - **value**: The value of the private property
-
 
 -------------------------------------------------
 
@@ -158,76 +225,6 @@ If a vertex, ```v``` is provided, this method removes the edges connected to the
 ##### g.removeVertices()
 
 This method removes all vertices in the graph. Note: This method does not handle dropping players from a game (see ```g.empty()```).
-
-
--------------------------------------------------
-
-### <a name="actions">Player Actions</a>
-The player actions object is represented by the global object ```a```. The player actions object is used to assign choices to players and record experiment data.
-
-#### Methods
-
-##### a.add(player, [optional: init], choice, [optional: choice2, choice3, ....])
-
-###### Parameters
-  - **player**: The vertex, player, in the graph who is making this choice 
-  - **init**: (optional) A closure that is run when this choice or choices are displayed
-  - **choice**: A map with the following key/value pairs:
-    - name: The label placed on the button 
-    - result: A closure that is run when the player clicks this button
-    - event: (optional) The event to record in the experiment data if this choice is made, a map with the following key/value pairs:
-      - name: A string identifying the event in the data
-      - data: A map with one or more key-value pairs
-    - class: (optional) A HTML class to apply to the button, allows for styling with CSS
-
-###### Example
-```groovy
-// Add the choices to cooperate or defect to each player in the graph
-g.V.each { v->
-  a.add(v, 
-    [name: "Cooperate",
-		 result: {
-		   v.cooperation = 1
-			 v.score -= coc * v.neighbors.count()
-			 v.neighbors.each { n->
-			   n.score += po
-			 }
-		}],
-		[name: "Defect",
-		 result: {
-		   v.cooperation = -1
-		}]
-	)
-}
-```
-
-##### a.addEvent(eventName, data)
-Record an event in the experiment data not associated with a player action.
-
-###### Parameters
-  - **eventName**: A string identifying the event in the data
-  - **data**: A map with one or more key-value pairs
-
-###### Example
-```groovy
-// Record the experiment's initial parameters in the data
-a.addEvent("GameParameters", 
-  ["coc":coc,
-	 "po":po,
-	 "initScore":initScore,
-	 "nRounds":nRounds]
-)
-```
-
-##### a.empty()
-Remove all assigned player actions
-
-##### a.remove(v)
-Remove all player actions assigned to vertex ```v```
-
-###### Parameters
-  - **v**: A vertex as returned by g.getVertex(id) 
-
 
 -------------------------------------------------
 
