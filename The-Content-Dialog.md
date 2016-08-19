@@ -13,9 +13,9 @@ Click the new tab in order to select it (the currently selected content tab will
 To display this content to the players use the ```get``` method of the ```c``` global object to retrieve the content and apply it to the ```text``` property of each player node:
 
 ```groovy
-  g.V.each { v->
-	  v.text = c.get("Tutorial1")
-	}
+g.V.each { v->
+  v.text = c.get("Tutorial1")
+}
 ```
 
 There may be cases where you want to insert values into the content based on the experiment instance's parameters or the current state of the game. Use placeholders in the content in the format ```{n}``` where n is a number starting with 0 that refers to the index of the argument you will provide to the ```c.get``` method.
@@ -25,9 +25,9 @@ There may be cases where you want to insert values into the content based on the
 To fetch the content while replacing the placeholders, provide one or more additional arguments to the ```c.get``` method:
 
 ```groovy
-  g.V.each { v->
-	  v.text = c.get("CooperationStep",50,100)
-	}
+g.V.each { v->
+  v.text = c.get("CooperationStep",50,100)
+}
 ```
 
 In the previous example the first placeholder ```{0}``` will be replaced with the number 50 and the second placeholder ```{1}``` will be replaced with the number 100 resulting in the text: "If you click 'Cooperate' you will pay 50 points for each of your neighbors and give them 100 points each."
