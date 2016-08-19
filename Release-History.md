@@ -1,3 +1,10 @@
+### [v2.2.4] - 2016-07-05 
+#### Added 
+- Added support for html5 'required' attribute in HTML forms added to custom property of public actions
+- Added LICENSE file to download
+### Fixed 
+- Resolved 'Not a valid Play application' error with Windows breadboard.bat batch file
+
 ### [v2.2.3] - 2016-04-01
 #### First public release!
 #### Added 

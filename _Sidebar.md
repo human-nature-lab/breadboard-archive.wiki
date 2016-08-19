@@ -5,6 +5,7 @@
   - [[The Script Dialog|The-Script-Dialog]]
   - [[The Parameters Dialog|The-Parameters-Dialog]]
   - [[The Steps Dialog|The-Steps-Dialog]]
+  - [[The Content Dialog|The-Content-Dialog]]
 - **Scripting**
   - [[Language Reference|Language-Reference]]
   - [[Graph Algorithms|Graph-Algorithms]]
