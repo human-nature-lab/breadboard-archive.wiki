@@ -31,3 +31,7 @@ g.V.each { v->
 ```
 
 In the previous example the first placeholder ```{0}``` will be replaced with the number 50 and the second placeholder ```{1}``` will be replaced with the number 100 resulting in the text: "If you click 'Cooperate' you will pay 50 points for each of your neighbors and give them 100 points each."
+
+To delete a block of content, click the 'x' icon on the tab of the content you wish to delete and click 'Yes' to confirm the deletion. 
+
+![Delete Content](https://github.com/human-nature-lab/breadboard/wiki/images/delete-content.png)
