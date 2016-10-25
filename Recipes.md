@@ -15,7 +15,8 @@ In this example, we'll show each player's numeric score privately and assign an 
 // Start with 'A'
 def label = 'A'
 
-// Iterate through each player in random order and assign a private score and public label
+// Iterate through each player in random order 
+// and assign a private score and public label
 g.V.shuffle.each { v->
   // The private property, score, keeps track of each player's points
   v.private.score = 1000
