@@ -7,26 +7,26 @@ Below are some common design patterns and the code to implement them:
 -------------------------------------------------
 
 ### <a name="assign_labels">Assign labels</a>
-In this example, we'll show each players' numeric score privately and assign an alphabetic label that is visible to their neighbors:
+In this example, we'll show each player's numeric score privately and assign an alphabetic label that is visible to their neighbors:
 
 ###### Recipe
 ```groovy
 // Start with 'A'
 def label = 'A'
 
-// Iterate through each player and assign private score and public labels
+// Iterate through each player in random order and assign a private score and public label
 g.V.shuffle.each { v->
-  // The private property, score, keeps track of each players' points
+  // The private property, score, keeps track of each player's points
   v.private.score = 1000
   // The public property, score, is displayed, by default, on the player's node
   v.score = label
-  // Increment the label
+  // Increment the label (e.g. A->B)
   label++
 }
 ```
 
 ### <a name="choose_neighbor">Choose a neighbor</a>
-You will often want a player to choose one neighborn, for instance, to remove a tie or contribute points to. In this example, we're implementing a public goods game where each player can either defect or choose a single neighbor to contribute points to:
+You will often want a player to choose one neighbor (to remove a tie with, contribute points to, etc.) In this example, we're implementing a public goods game where each player can either defect or choose a single neighbor to contribute points to:
 
 ###### Recipe
 ```groovy
