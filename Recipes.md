@@ -1,4 +1,4 @@
-Below are some common design patterns that come up when programming experiments using breadboard and the code to implement them:
+Below are some common design patterns and the code to implement them:
 
 ###Table of Contents
 - [Assign labels](#assign_labels)
@@ -26,7 +26,7 @@ g.V.shuffle.each { v->
 ```
 
 ### <a name="choose_neighbor">Choose a neighbor</a>
-You will often want a player to choose one neighbor to perform an action on, for instance, removing a tie or contributing points. In this example it's a public goods game where each player can either defect or choose a single neighbor to contribute points to:
+You will often want a player to choose one neighborn, for instance, to remove a tie or contribute points to. In this example, we're implementing a public goods game where each player can either defect or choose a single neighbor to contribute points to:
 
 ###### Recipe
 ```groovy
@@ -38,7 +38,7 @@ g.V.each { v->
   def defectChoice = [
     name: "Defect (0)",
     result: { 
-      // No change in points
+      v.cooperation = -1
     }
   ]
   // Add the defect choice to the array
@@ -51,14 +51,15 @@ g.V.each { v->
     def cooperateChoice = [
       name: "Cooperate with " + n.score + " (-50)",
       result: {
-      	v.private.score -= 50
-      	n.private.score += 100
-			}
+        v.cooperation = 1
+        v.private.score -= 50
+        n.private.score += 100
+      }
     ]
     choices << cooperateChoice
-	}
+  }
 
-	// Finally, add an action to the player with each of the choices we created above:
+  // Finally, add all choices as an action to the player 
   a.add(v, *choices) 
 }
 ```
