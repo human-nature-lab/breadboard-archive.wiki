@@ -3,6 +3,7 @@ Below are some common design patterns and the code to implement them:
 ###Table of Contents
 - [Assign labels](#assign_labels)
 - [Choose a neighbor](#choose_neighbor)
+- [Make and cut ties](#make_cut_ties)
 
 -------------------------------------------------
 
@@ -63,4 +64,77 @@ g.V.each { v->
   a.add(v, *choices) 
 }
 ```
+
+### <a name="make_cut_ties">Make and cut ties</a>
+In these examples we're allowing players to choose to make new ties or cut existing ties. Neighbors are labeled alphabetically (see 'Assign labels' above.) To choose a neighbor with whom to cut ties:
+
+###### Recipe
+```groovy
+g.V.each { v->
+  def choices = []
+  // Cut ties with none
+  def cutNone = [
+    name: "Cut none",
+    result: { 
+      // No result
+    }
+  ]
+  choices << cutNone
+
+  // Now add one cut ties choice per neighbor 
+  v.neighbors.each { n->
+    def cutTieChoice = [
+      name: "Cut ties with " + n.score,
+      result: {
+        // Find edge between v and n
+        def edge = g.getEdge(v, n)
+        // If edge has not already been cut
+        if (edge != null) {
+          //Remove the edge
+          g.removeEdge(edge)
+        }
+      }
+    ]
+    choices << cutTieChoice
+  }
+
+  a.add(v, *choices) 
+}
+```
+
+To allow choosing a new tie from among the players not already connected with: 
+###### Recipe
+```groovy
+g.V.each { v->
+  def choices = []
+  // Add ties with none
+  def addNone = [
+    name: "Add none",
+    result: { 
+      // No result
+    }
+  ]
+  choices << addNone
+
+  // Now add one add ties choice per non-neighbor 
+  g.V.except(v.neighbors.toList()).each { v2->
+    def addTieChoice = [
+      name: "Add tie with " + v2.score,
+      result: {
+        // Find edge between v and v2
+        def edge = g.getEdge(v, v2)
+        // If edge has not already been made 
+        if (edge == null) {
+          //Add the edge
+          g.addEdge(v, v2, "connected")
+        }
+      }
+    ]
+    choices << addTieChoice
+  }
+
+  a.add(v, *choices) 
+}
+```
+
 
