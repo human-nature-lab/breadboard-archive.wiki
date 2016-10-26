@@ -118,7 +118,7 @@ g.V.each { v->
   choices << addNone
 
   // Now add one add ties choice per non-neighbor 
-  g.V.except(v.neighbors.toList()).each { v2->
+  g.V.except(v.neighbors.toList() << v).each { v2->
     def addTieChoice = [
       name: "Add tie with " + v2.score,
       result: {
