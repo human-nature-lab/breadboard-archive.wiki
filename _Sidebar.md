@@ -9,6 +9,6 @@
 - **Scripting**
   - [[Language Reference|Language-Reference]]
   - [[Graph Algorithms|Graph-Algorithms]]
-  - [[Common Recipes|Recipes]]
+  - [[Recipes|Recipes]]
 - [[Release History|Release-History]]
 - [[License|License]]
