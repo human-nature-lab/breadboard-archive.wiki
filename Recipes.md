@@ -4,6 +4,7 @@ Below are some common design patterns and the code to implement them:
 - [Assign labels](#assign_labels)
 - [Choose a neighbor](#choose_neighbor)
 - [Make and cut ties](#make_cut_ties)
+- [Showing transitivity](#transitivity)
 
 -------------------------------------------------
 
@@ -135,6 +136,50 @@ g.V.each { v->
   }
 
   a.add(v, *choices) 
+}
+```
+
+### <a name="transitivity">Showing transitivity</a>
+By default, the breadboard client will only show ego-alter ties and will not show alter-alter links. You may want to show your players the ties between their neighbors' if you think this information will influence their choices.
+
+###### Recipe
+
+After creating the graph, store the IDs of each player's neighbors in an array:
+
+```groovy
+g.random(0.3)
+g.V.each { v->
+  // Create an empty array to store neighbor IDs
+  v.nids = []
+  v.neighbors.each { n->
+    nids << n.id
+  }
+}
+```
+
+Then insert the following JavaScript at line 265 of the Client Graph dialog, immediately preceding the call to ```update();```.
+
+```javascript
+// Show transitivity
+for (var i = 0; i < (nodes.length - 1); i++) {
+  if (nodes[i].id != clientId) {
+    for (var j = i + 1; j < nodes.length; j++) {
+      if (nodes[j].id != clientId && _.contains(nodes[i].nids, nodes[j].id)) {
+        var newLink = {
+          source: nodes[i],
+          target: nodes[j],
+          name: "connected",
+          id: links.length
+        };
+        var existingLink = _.find(links, function(l) {
+          return (l.target.id == newLink.target.id && l.source.id == newLink.source.id);
+        });
+        if (existingLink == null) {
+          links.push(newLink);
+        }
+      }
+    }
+  }
 }
 ```
 
