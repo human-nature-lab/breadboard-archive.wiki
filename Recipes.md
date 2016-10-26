@@ -140,7 +140,7 @@ g.V.each { v->
 ```
 
 ### <a name="transitivity">Showing transitivity</a>
-By default, the breadboard client will only show ego-alter ties and will not show alter-alter links. You may want to show your players the ties between their neighbors' if you think this information will influence their choices.
+By default, the breadboard client will show ego-alter ties and will not show alter-alter ties. You may want to show your players the ties between their neighbors if this information will influence their choices.
 
 ###### Recipe
 
@@ -169,7 +169,7 @@ for (var i = 0; i < (nodes.length - 1); i++) {
           source: nodes[i],
           target: nodes[j],
           name: "connected",
-          id: links.length
+          id: nodes[i].id + "_" + nodes[j].id
         };
         var existingLink = _.find(links, function(l) {
           return (l.target.id == newLink.target.id && l.source.id == newLink.source.id);
