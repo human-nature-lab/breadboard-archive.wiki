@@ -152,7 +152,7 @@ g.V.each { v->
   // Create an empty array to store neighbor IDs
   v.nids = []
   v.neighbors.each { n->
-    nids << n.id
+    v.nids << n.id
   }
 }
 ```
