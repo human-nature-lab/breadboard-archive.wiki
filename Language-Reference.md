@@ -198,6 +198,31 @@ If a vertex, ```v``` is provided, this method removes the edges connected to the
 
 This method removes all vertices in the graph. Note: This method does not handle dropping players from a game (see ```g.empty()```).
 
+##### <a name="get-submit-form">g.getSubmitForm(player, bonus, [reason], [sandbox], [comments])</a>
+
+This utility method returns a submit form that can be displayed to AMT workers at the completion of their task.
+
+###### Parameters
+  - **player**: The vertex of the player
+  - **dollars**: The amount of the bonus, in US Dollars, to be applied to the player. Should be set to 0 if no bonus is awarded
+  - **reason**: (optional) A text tag to keep track of why the player is submitting the task (e.g. dropped/too_many_players/failed_test). Defaults to ```"completed"```
+  - **sandbox**: (optional) If true, it will create a form that will submit to the AMT sandbox, useful for testing. Defaults to ```false```
+  - **comments**: (optional) If true, it will add a text area for freetext comments by the participants. These comments can be viewed by logging into the AMT Requester account and downloading the data. Defaults to ```false```
+
+###### Example
+```groovy
+// The FinishedStep is run when the game has been completed
+finishStep = stepFactory.createStep()
+
+finishStep.run = {
+  g.V.each { v->
+    v.text = "<h2>Thank you for participating in this task.</h2>"
+    v.text += "<p>Please submit the assignment below.</p>"
+    v.text += g.getSubmitForm(v, v.score)
+  }
+}
+```
+
 ### <a name="edge">Edge</a>
 Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set custom properties of the edge or access the following defined properties and methods. In these examples, we have assigned an edge to the variable ```e```.
 
