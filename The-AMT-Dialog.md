@@ -5,7 +5,7 @@ Before using the AMT dialog, you will have to properly configure breadboard, ple
 To submit a HIT to AMT fill out the form in the AMT dialog and click the "Submit AMT Task" button:
 
 | Parameter                      | Description |
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|--------------------------------|-------------|
 | Title                          | This should be a short (< 128 characters), descriptive, title to identify the task. | 
 | Description                    | This is a general description of the HIT and should give the worker any information they need to know before accepting the HIT, including the approximate length of the task. |
 | Reward                         | This is the amount, in US Dollars, that the workers will receive on completion of the task. This does NOT include any bonus you will apply based on the performance of the workers. |
