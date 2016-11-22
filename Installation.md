@@ -4,7 +4,7 @@
   * Windows: Open a command prompt, run ```breadboard.bat```
   * Linux: Open shell/bash, run ```./breadboard.sh```
   * MacOSX: Open Terminal, run ```./breadboard.sh```
-4. Launch a web browser and navigate to [http://localhost:9000]
+4. Launch a web browser and navigate to [http://localhost:9000](http://localhost:9000)
 
 **Video:**
 
