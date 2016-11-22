@@ -15,14 +15,14 @@ At this point you should have a server configured with a domain name, created an
   * Uncomment the lines under ```PROD``` and change the domain name to your domain:
 ```
   # PROD
-  breadboard.rootUrl="https://[YOUR DOMAIN HERE]:9443"
-  breadboard.wsUrl="wss://[YOUR DOMAIN HERE]:9443/connect"
+  breadboard.rootUrl="https://[YOUR DOMAIN NAME]:9443"
+  breadboard.wsUrl="wss://[YOUR DOMAIN NAME]:9443/connect"
 ```
 3. Edit the breadboard.sh file and add or change the following environment properties:
   * ```application.secret``` should be a string unique to each instance of breadboard 
   * ```https.port``` should be 9443 and ```http.port``` should be 9000
     * You can change these ports if you want to run two instances of breadboard on the same server, remember to open the ports in your server's firewall 
-  * ```https.keyStore``` should point to the location of your keystore file, for instance ```/home/<your_user_name>/.keystore``` 
+  * ```https.keyStore``` should point to the location of your keystore file, for instance ```/home/[YOUR USER NAME]/.keystore``` 
   * ```https.keyStorePassword``` should be the password you provided when creating your SSL certificate
   * ```AMT_ACCESS_KEY``` should be the public key for your AWS user 
   * ```AMT_SECRET_KEY``` should be the secret key for your AWS user 
@@ -36,6 +36,6 @@ Example breadboard.sh:
   * ```nohup ./breadboard.sh &```
 5. You can view the log of the running instance of breadboard with the following command:
   * ```tail -f nohup.out```
-6. Go to https://&lt;your_domain_name&gt;:9443/logout and log into breadboard
+6. Go to https://[YOUR DOMAIN NAME]:9443/logout and log into breadboard
 7. To terminate breadboard, run:
   * ```kill $(cat RUNNING_PID)```
