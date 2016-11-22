@@ -12,5 +12,9 @@
   - [[Recipes|Recipes]]
 - **Deployment**
   - [[Amazon Mechanical Turk|Amazon-Mechanical-Turk]]
+    - [Setting up a server](Setting-up-a-Server)
+    - [Installing a SSL Certificate](Installing-a-SSL-Certificate)
+    - [Create an AMT Requester Account](Creating-an-AMT-Requester-Account)
+    - [Configuring breadboard](Configuring-breadboard)
 - [[Release History|Release-History]]
 - [[License|License]]
