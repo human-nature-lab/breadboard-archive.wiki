@@ -10,5 +10,7 @@
   - [[Language Reference|Language-Reference]]
   - [[Graph Algorithms|Graph-Algorithms]]
   - [[Recipes|Recipes]]
+- **Deployment**
+  - [[Amazon Mechanical Turk|Amazon-Mechanical-Turk]]
 - [[Release History|Release-History]]
 - [[License|License]]
