@@ -2,7 +2,7 @@
 
 Before using the AMT dialog, you will have to properly configure breadboard, please refer to [the section on Amazon Mechanical Turk](Amazon-Mechanical-Turk) for a guide.
 
-To submit a HIT to AMT fill out the form in the AMT dialog and click the "Submit AMT Task" button:
+Before submitting a HIT, make sure you have launched a new Experiment Instance using the Launch dialog. To submit a HIT to AMT fill out the form in the AMT dialog and click the "Submit AMT Task" button:
 
 | Parameter                      | Description |
 |--------------------------------|-------------|
