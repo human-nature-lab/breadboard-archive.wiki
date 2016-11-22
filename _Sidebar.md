@@ -6,6 +6,7 @@
   - [[The Parameters Dialog|The-Parameters-Dialog]]
   - [[The Steps Dialog|The-Steps-Dialog]]
   - [[The Content Dialog|The-Content-Dialog]]
+  - [[The AMT Dialog|The-AMT-Dialog]]
 - **Scripting**
   - [[Language Reference|Language-Reference]]
   - [[Graph Algorithms|Graph-Algorithms]]
