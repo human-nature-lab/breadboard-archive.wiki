@@ -21,7 +21,7 @@ At this point you should have a server configured with a domain name, created an
 3. Edit the breadboard.sh file and add or change the following environment properties:
   * ```application.secret``` should be a string unique to each instance of breadboard 
   * ```https.port``` should be 9443 and ```http.port``` should be 9000
-    * You can change these ports if you want to run two instances of breadboard on the same server, remember to open the ports in your server's firewall 
+    * You can change these ports if you want to run two instances of breadboard on the same server, remember to open the ports in your server's firewall and change the ports for rootUrl and wsUrl in application-prod.conf as detailed above
   * ```https.keyStore``` should point to the location of your keystore file, for instance ```/home/[YOUR USER NAME]/.keystore``` 
   * ```https.keyStorePassword``` should be the password you provided when creating your SSL certificate
   * ```AMT_ACCESS_KEY``` should be the public key for your AWS user 

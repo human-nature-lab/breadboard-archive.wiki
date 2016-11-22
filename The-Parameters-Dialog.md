@@ -12,7 +12,7 @@ To add a parameter to your experiment:
 4. If you choose Integer/Decimal, you can set a minimum and maximum value (*Note: Although stored with the parameter, these limits are not currently enforced*)
 5. Set the default value for the parameter (for a Boolean type, this should be ```true``` or ```false```)
 6. Enter a short description, this will be displayed beside the parameter in the launch dialog
-7. Click the ```+``` button to add the parameter
+7. Click the "+" button to add the parameter
 
 ![The Parameters Dialog](https://github.com/human-nature-lab/breadboard/wiki/images/the-parameters-dialog.png)
 
