@@ -242,13 +242,26 @@ This property returns a random vertex connected to the edge
 
 #### Methods
 
-##### e.private(v, key, value)
-This method sets a property of the edge that is visible only to one of the two vertices connected to the edge. This private property overrides a public property of the same name.
+##### e.private(v, keyValueMap)
+This method sets one or more properties of the edge that are visible only to one of the two vertices connected to the edge. These private properties override a public property of the same name.
 
 ###### Parameters
   - **v**: The vertex to whom the private property is visible
-  - **key**: A string representing the property's name
-  - **value**: The value of the private property
+  - **keyValueMap**: A key, value map of private properties to add to the edge
+
+###### Example
+```groovy
+g.E.each { edge->
+  edge.private(edge.getVertex(Direction.IN), ["foo":"bar"])
+}
+```
+
+```css
+line[foo="bar"] {
+  stroke: red;
+}
+```
+
 
 ### <a name="vertex">Vertex</a>
 Once a vertex is retrieved from the graph either by using the ```g.getVertex(pid)``` method or by iterating through the vertices in the graph you can get/set custom properties or access the following defined properties. In these examples, we have assigned ther vertex to the variable ```v```.
