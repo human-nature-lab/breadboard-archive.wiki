@@ -1,4 +1,4 @@
-###Configuring breadboard for Amazon Mechanical Turk 
+### Configuring breadboard for Amazon Mechanical Turk 
 1. [Setting up a server](Setting-up-a-Server)
 2. [Installing a SSL Certificate](Installing-a-SSL-Certificate)
 3. [Create an AMT Requester Account](Creating-an-AMT-Requester-Account)
