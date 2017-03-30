@@ -1,4 +1,4 @@
-###The script dialog allows the user to execute code and interact with the graph and players.
+### The script dialog allows the user to execute code and interact with the graph and players.
 
 The scripting language is a graph traversal DSL based on [Gremlin](http://gremlindocs.com) which is built on top of the [Groovy](http://www.groovy-lang.org/) programming language.
 

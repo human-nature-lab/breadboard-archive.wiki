@@ -1,4 +1,4 @@
-###The AMT dialog allows you to submit Human Intelligence Tasks (HITs) to Amazon Mechanical Turk. 
+### The AMT dialog allows you to submit Human Intelligence Tasks (HITs) to Amazon Mechanical Turk. 
 
 Before using the AMT dialog, you will have to properly configure breadboard, please refer to [the section on Amazon Mechanical Turk](Amazon-Mechanical-Turk) for a guide.
 

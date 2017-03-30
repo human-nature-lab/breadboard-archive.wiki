@@ -1,4 +1,4 @@
-###The Content dialog allows the user to create reusable blocks of formatted text and images that can be displayed to players. 
+### The Content dialog allows the user to create reusable blocks of formatted text and images that can be displayed to players. 
 
 During the course of an experiment you will want to display tutorial, instruction, and result text on the player's screen. The Content dialog makes it easy to set up these blocks of text using a WYSIWYG (what you see is what you get) interface. 
 

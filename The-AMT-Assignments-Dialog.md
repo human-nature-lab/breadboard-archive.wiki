@@ -1,4 +1,4 @@
-###The AMT Assignments dialog allows you to approve submitted assignments and quickly apply earned bonuses. 
+### The AMT Assignments dialog allows you to approve submitted assignments and quickly apply earned bonuses. 
 
 After you have run an experiment using AMT workers open the AMT Assignments dialog. You will see a list of experiment instances, if the experiment instance has an associated HIT there will be a "Get Assignments" button. Press the button to view the currently submitted assignments. **Note: It may take a few minutes for your players to submit their assignments, particularly if you have provided them with a survey or comment box at the end of the game.**
 

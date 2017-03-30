@@ -1,4 +1,4 @@
-###Table of Contents
+### Table of Contents
 - [Actions (```a```)](#actions)
 - [Content (```c```)](#content)
 - [Graph (```g```)](#graph)

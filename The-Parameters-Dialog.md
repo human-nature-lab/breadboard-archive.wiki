@@ -1,4 +1,4 @@
-###The parameters dialog allows the user to set up global variables that are set when an experiment instance is launched.
+### The parameters dialog allows the user to set up global variables that are set when an experiment instance is launched.
 
 To add a parameter to your experiment:
 

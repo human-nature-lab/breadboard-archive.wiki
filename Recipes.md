@@ -1,6 +1,6 @@
 Below are some common design patterns and the code to implement them:
 
-###Table of Contents
+### Table of Contents
 - [Assign labels](#assign_labels)
 - [Choose a neighbor](#choose_neighbor)
 - [Make and cut ties](#make_cut_ties)

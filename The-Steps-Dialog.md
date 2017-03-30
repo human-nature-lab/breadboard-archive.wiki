@@ -1,4 +1,4 @@
-###The Steps dialog allows the user to set up repeatable experiment logic and pause the progression of a game until all players have made their choices in the preceding step.
+### The Steps dialog allows the user to set up repeatable experiment logic and pause the progression of a game until all players have made their choices in the preceding step.
 
 When you create a new experiment, there are three default steps:
 
