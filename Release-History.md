@@ -6,7 +6,7 @@
 #### Changed
 - Changed "Allow repeat play?" options in AMT dialog to be more clear 
 
-### Fixed 
+#### Fixed 
 - Resolved 'Not a valid Play application' error with Windows breadboard.bat batch file
 - Edge properties are restored in Admin Graph view on browser refresh
 - Running experiment instance is highlighted based on id, not name
