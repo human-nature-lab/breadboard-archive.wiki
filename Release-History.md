@@ -1,9 +1,17 @@
-### [v2.2.4] - 2016-07-05 
+### [v2.2.4] - 2017-04-14 
 #### Added 
-- Added support for html5 'required' attribute in HTML forms added to custom property of public actions
 - Added LICENSE file to download
+- If a 'password' parameter is provided it is checked against client login
+
+#### Changed
+- Changed "Allow repeat play?" options in AMT dialog to be more clear 
+
 ### Fixed 
 - Resolved 'Not a valid Play application' error with Windows breadboard.bat batch file
+- Edge properties are restored in Admin Graph view on browser refresh
+- Running experiment instance is highlighted based on id, not name
+- OnLeaveStep no longer throws an exception when stopping a game with players
+in the graph
 
 ### [v2.2.3] - 2016-04-01
 #### First public release!
