@@ -197,32 +197,32 @@ g.V.each { v->
   [name: "Submit",
   custom: """
   <p><strong>Radio Buttons</strong></p>
-	<div>
+  <div>
     <input type="radio" class="param" name="radio" ng-model="radio" value="yes" required> 
-		<label for="yes"> Yes</label><br>
-		<input type="radio" class="param" name="radio" ng-model="radio" value="no" required> 
-		<label for="no"> No</label><br>
-	</div>
-	<p><hr></p>
+    <label for="yes"> Yes</label><br>
+    <input type="radio" class="param" name="radio" ng-model="radio" value="no" required> 
+    <label for="no"> No</label><br>
+  </div>
+  <p><hr></p>
   <p><strong>Number</strong></p>
-	<div>
+  <div>
     <input type="number" class="param" min="1" max="10" name="numeric" ng-model="numeric" required>
-	</div>
-	<p><hr></p>
+  </div>
+  <p><hr></p>
   <p><strong>Checkboxes</strong></p>
-	<div>
-		<input type="checkbox" class="param" name="checkboxes" ng-model="dogs" value="dogs" ng-required="!cats && !fish && !birds && !other">
-		<label for="dogs"> Dogs</label><br>
-		<input type="checkbox" class="param" name="checkboxes" ng-model="cats" value="cats" ng-required="!dogs && !fish && !birds && !other">
-		<label for="cats"> Cats</label><br>
-		<input type="checkbox" class="param" name="checkboxes" ng-model="fish" value="fish" ng-required="!dogs && !cats && !birds && !other">
-		<label for="fish"> Fish</label><br>
-		<input type="checkbox" class="param" name="checkboxes" ng-model="birds" value="birds" ng-required="!dogs && !cats && !fish && !other">
-		<label for="birds"> Birds</label><br>
-		<input type="checkbox" class="param" name="checkboxes" ng-model="other" value="other" ng-required="!dogs && !cats && !fish && !birds">
-		<label for="other"> Other</label><br>
-		<input ng-if="other" type="text" name="othertext" class="param" ng-model="othertext" required>
-	</div>
+  <div>
+    <input type="checkbox" class="param" name="checkboxes" ng-model="dogs" value="dogs" ng-required="!cats && !fish && !birds && !other">
+    <label for="dogs"> Dogs</label><br>
+    <input type="checkbox" class="param" name="checkboxes" ng-model="cats" value="cats" ng-required="!dogs && !fish && !birds && !other">
+    <label for="cats"> Cats</label><br>
+    <input type="checkbox" class="param" name="checkboxes" ng-model="fish" value="fish" ng-required="!dogs && !cats && !birds && !other">
+    <label for="fish"> Fish</label><br>
+    <input type="checkbox" class="param" name="checkboxes" ng-model="birds" value="birds" ng-required="!dogs && !cats && !fish && !other">
+    <label for="birds"> Birds</label><br>
+    <input type="checkbox" class="param" name="checkboxes" ng-model="other" value="other" ng-required="!dogs && !cats && !fish && !birds">
+    <label for="other"> Other</label><br>
+    <input ng-if="other" type="text" name="othertext" class="param" ng-model="othertext" required>
+  </div>
   """.toString(),
   result: { params->
     println(params)
@@ -234,7 +234,7 @@ g.V.each { v->
       <li>Textboxes: ${params['othertext']}</li>
     </ul>
     """.toString()
-	}])
+  }])
 }
 ```
 
