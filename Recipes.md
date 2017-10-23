@@ -5,6 +5,7 @@ Below are some common design patterns and the code to implement them:
 - [Choose a neighbor](#choose_neighbor)
 - [Make and cut ties](#make_cut_ties)
 - [Showing transitivity](#transitivity)
+- [Surveys in breadboard](#surveys)
 
 -------------------------------------------------
 
@@ -183,4 +184,50 @@ for (var i = 0; i < (nodes.length - 1); i++) {
 }
 ```
 
+
+### <a name="survey">Surveys in breadboard</a>
+You may want to conduct a survey or, in the course of a game, have your participant enter input beyond pushing buttons. This is supported through a `custom` parameter of the player action object.
+
+You can put any HTML form elements in the custom parameter of the player action. Make sure to add the class `param` to the input so the value will be acessible from the breadboard result closure. In addition, add a 'ng-model' attribute and set the input as 'required' if you want the survey question to be required.
+
+###### Recipe
+```groovy
+g.V.each { v->
+  a.add(v,
+  [name: "Submit",
+  custom: """
+  <p><strong>Radio Buttons</strong></p>
+	<div>
+		<input type="radio" class="param" name="radio" ng-model="radio" value="yes" required> <label for="yes"> Yes</label><br>
+		<input type="radio" class="param" name="radio" ng-model="radio" value="no" required> <label for="no"> No</label><br>
+	</div>
+	<p><hr></p>
+  <p><strong>Number</strong></p>
+	<div>
+    <input type="number" class="param" min="1" max="10" name="numeric" ng-model="numeric" required>
+	</div>
+	<p><hr></p>
+  <p><strong>Checkboxes</strong></p>
+	<div>
+		<input type="checkbox" class="param" name="checkboxes" ng-model="dogs" value="dogs" ng-required="!cats && !fish && !birds && !other"><label for="dogs"> Dogs</label><br>
+		<input type="checkbox" class="param" name="checkboxes" ng-model="cats" value="cats" ng-required="!dogs && !fish && !birds && !other"><label for="cats"> Cats</label><br>
+		<input type="checkbox" class="param" name="checkboxes" ng-model="fish" value="fish" ng-required="!dogs && !cats && !birds && !other"><label for="fish"> Fish</label><br>
+		<input type="checkbox" class="param" name="checkboxes" ng-model="birds" value="birds" ng-required="!dogs && !cats && !fish && !other"><label for="birds"> Birds</label><br>
+		<input type="checkbox" class="param" name="checkboxes" ng-model="other" value="other" ng-required="!dogs && !cats && !fish && !birds"><label for="other"> Other</label><br>
+		<input ng-if="other" type="text" name="othertext" class="param" ng-model="othertext" required>
+	</div>
+  """.toString(),
+  result: { params->
+    println(params)
+    v.text = """
+    <ul>
+      <li>Radio: ${params['radio']}</li>
+      <li>Numeric: ${params['numeric']}</li>
+      <li>Checkboxes: ${params['checkboxes']}</li>
+      <li>Textboxes: ${params['othertext']}</li>
+    </ul>
+    """.toString()
+	}])
+}
+```
 
