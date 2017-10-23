@@ -188,7 +188,7 @@ for (var i = 0; i < (nodes.length - 1); i++) {
 ### <a name="surveys">Surveys in breadboard</a>
 You may want to conduct a survey or, in the course of a game, have your participant enter input beyond pushing buttons. This is supported through a `custom` parameter of the player action object.
 
-You can put any HTML form elements in the custom parameter of the player action. Make sure to add the class `param` to the input so the value will be acessible from the breadboard result closure. In addition, add a 'ng-model' attribute and set the input as 'required' if you want the survey question to be required.
+You can put any HTML form elements in the custom parameter of the player action. Make sure to add the class `param` to the input so the value will be acessible from the breadboard result closure. In addition, add a `ng-model` attribute and set the input as `required` if you want the survey question to be required.
 
 ###### Recipe
 ```groovy
