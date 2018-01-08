@@ -9,3 +9,5 @@ When an experiment is ready, an administrator can use breadboard to post a job t
 **Video:**
 
 [![breadboard Intro Video](http://img.youtube.com/vi/FQgb9F_jngg/0.jpg)](http://www.youtube.com/watch?v=FQgb9F_jngg)
+
+[Download breadboard](http://breadboard.yale.edu/#install)
