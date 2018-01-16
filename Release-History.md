@@ -1,3 +1,21 @@
+### [v2.3.0] - 2018-01-16
+#### Added
+- Added polling based update system
+- Import/export from the browser
+- Improved security
+- Translated content
+- Added AMT administration functionality
+
+#### Changed
+- Default update method is now polling
+- Dialog buttons stay visible now
+- Can select nodes from the player dialog
+- Player dialog now shows player data in a better format
+- Client view will resize/reformat to fit a phone
+- Customize dialog now holds client-style, client-html and client-graph
+- Client graph and client-html have changed to accommodate mobile
+- Breadboard has been tested with JDK 7/8/9
+
 ### [v2.2.4] - 2017-04-14 
 #### Added 
 - Added LICENSE file to download
