@@ -1,15 +1,15 @@
 Below are some common design patterns and the code to implement them:
 
 ### Table of Contents
-- [Assign labels](#assign_labels)
-- [Choose a neighbor](#choose_neighbor)
-- [Make and cut ties](#make_cut_ties)
-- [Showing transitivity](#transitivity)
-- [Surveys in breadboard](#surveys)
+- [Assign labels](#assign-labels)
+- [Choose a neighbor](#choose-a-neighbor)
+- [Make and cut ties](#make-and-cut-ties)
+- [Showing transitivity](#showing-transitivity)
+- [Surveys in breadboard](#surveys-in-breadboard)``````
 
 -------------------------------------------------
 
-### <a name="assign_labels">Assign labels</a>
+### Assign labels
 In this example, we'll show each player's numeric score privately and assign an alphabetic label that is visible to their neighbors:
 
 ###### Recipe
@@ -29,7 +29,7 @@ g.V.shuffle.each { v->
 }
 ```
 
-### <a name="choose_neighbor">Choose a neighbor</a>
+### Choose a neighbor
 You will often want a player to choose one neighbor (to remove a tie with, contribute points to, etc.) In this example, we're implementing a public goods game where each player can either defect or choose a single neighbor to contribute points to:
 
 ###### Recipe
@@ -68,7 +68,7 @@ g.V.each { v->
 }
 ```
 
-### <a name="make_cut_ties">Make and cut ties</a>
+### Make and cut ties
 In these examples we're allowing players to choose to make new ties or cut existing ties. Neighbors are labeled alphabetically (see 'Assign labels' above.) To choose a neighbor with whom to cut ties:
 
 ###### Recipe
@@ -140,7 +140,7 @@ g.V.each { v->
 }
 ```
 
-### <a name="transitivity">Showing transitivity</a>
+### Showing transitivity
 By default, the breadboard client will show ego-alter ties and will not show alter-alter ties. You may want to show your players the ties between their neighbors if this information will influence their choices.
 
 ###### Recipe
@@ -185,7 +185,7 @@ for (var i = 0; i < (nodes.length - 1); i++) {
 ```
 
 
-### <a name="surveys">Surveys in breadboard</a>
+### Surveys in breadboard
 You may want to conduct a survey or, in the course of a game, have your participant enter input beyond pushing buttons. This is supported through a `custom` parameter of the player action object.
 
 You can put any HTML form elements in the custom parameter of the player action. Make sure to add the class `param` to the input so the value will be acessible from the breadboard result closure. In addition, add a `ng-model` attribute and set the input as `required` if you want the survey question to be required.

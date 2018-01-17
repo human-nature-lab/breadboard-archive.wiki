@@ -69,19 +69,23 @@ a.addEvent("GameParameters",
 Remove all assigned player actions
 
 ##### a.remove(v)
-Remove all player actions assigned to vertex ```v```
+Remove all player actions assigned to vertex `v`
+
+##### a.remove(id) *(Alias for `a.remove(v)`)*
+Remove all player actions assigned to vertex with `id`. 
 
 ###### Parameters
-  - **v**: A vertex as returned by g.getVertex(id) 
+  - **v**: A vertex as returned by `g.getVertex(id)`
 
 -------------------------------------------------
 
 ### <a name="content">Content</a>
-The content object is represented by the global object ```c```. The content object is used to retrieve html entered using the Content dialog.
+The content object is represented by the global object `c`. The content object is used to retrieve html entered using the Content dialog.
 
 #### Methods
 
 ##### c.get(contentId[, optional: fill_0, fill_1, ...])
+##### c.getTranslated(contentId, languageCode[, optional: fill_0, fill_1, ...])
 
 ###### Parameters
   - **contentId**: A string that matches the name of the tab in the Content dialog
@@ -111,6 +115,7 @@ If the coc parameter is set to 50 and the po parameter is set to 100 the followi
 Each round you may make the choice to contribute 50 points for 
 each player you are connected with to award them 100 points.
 ```
+
 
 -------------------------------------------------
 
@@ -198,7 +203,7 @@ If a vertex, ```v``` is provided, this method removes the edges connected to the
 
 This method removes all vertices in the graph. Note: This method does not handle dropping players from a game (see ```g.empty()```).
 
-##### <a name="get-submit-form">g.getSubmitForm(player, bonus, [reason], [sandbox], [comments])</a>
+##### g.getSubmitForm(player, bonus, [reason], [sandbox], [comments])
 
 This utility method returns a submit form that can be displayed to AMT workers at the completion of their task.
 
@@ -223,7 +228,7 @@ finishStep.run = {
 }
 ```
 
-### <a name="edge">Edge</a>
+### Edge
 Once an edge is retrieved from the graph either by using the ```g.getEdge(v1, v2)``` method or by iterating through the edges in the graph you can get/set custom properties of the edge or access the following defined properties and methods. In these examples, we have assigned an edge to the variable ```e```.
 
 #### Properties
