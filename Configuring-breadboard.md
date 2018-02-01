@@ -10,7 +10,7 @@ At this point you should have a server configured with a domain name, created an
   * Unzip breadboard into a directory on the server where you have write privileges (such as your home directory)
 2. Edit the application-prod.conf file
   * Open the ```conf/application-prod.conf``` file in the breadboard directory using a text editor (nano, vi, emacs) 
-    ```nano ~/breadboard-v2.2.3/conf/application-prod.conf```
+    ```nano ~/breadboard-v2.3.X/conf/application-prod.conf```
   * Comment out the ```breadboard.rootUrl``` and ```breadboard.wsUrl``` lines under ```DEV http``` by prepending each line with ```#``` characters 
   * Uncomment the lines under ```PROD``` and change the domain name to your domain:
   ```
@@ -36,6 +36,6 @@ At this point you should have a server configured with a domain name, created an
   * ```nohup ./breadboard.sh &```
 5. You can view the log of the running instance of breadboard with the following command:
   * ```tail -f nohup.out```
-6. Go to https://[YOUR DOMAIN NAME]:9443/logout and log into breadboard
+6. Go to https://[YOUR DOMAIN NAME]:9443 and log into breadboard
 7. To terminate breadboard, run:
   * ```kill $(cat RUNNING_PID)```

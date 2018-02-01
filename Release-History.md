@@ -1,20 +1,23 @@
 ### [v2.3.0] - 2018-01-16
 #### Added
-- Added polling based update system
-- Import/export from the browser
+- Added module for administering AMT HITs within breadboard
+- Import and export experiments from the browser
+- Supports translating experiment content in multiple languages
+- Improved performance: now defaults to a polling for client updates
+- Player client is now responsive and mobile friendly
 - Improved security
-- Translated content
-- Added AMT administration functionality
 
 #### Changed
-- Default update method is now polling
-- Dialog buttons stay visible now
-- Can select nodes from the player dialog
-- Player dialog now shows player data in a better format
-- Client view will resize/reformat to fit a phone
-- Customize dialog now holds client-style, client-html and client-graph
-- Client graph and client-html have changed to accommodate mobile
-- Breadboard has been tested with JDK 7/8/9
+- UI updates including a new taskbar and tabs that show changed / saved state
+- Players dialog now lists players by ID and formats player data in JSON format 
+- Style, Client Html and Client Graph dialogs have been moved to tabs of a Customize dialog
+- Parameters inputs now enforce selected type, min, and max values
+- Breadboard now supports JDK 7/8/9
+
+#### Fixed
+- Fixed an issue where the bandwidth test fails when AMT workers join a game
+- Fixed an issue where player timers may be inaccurate if their computer's clock differs from the server
+- Fixed an issue where a.remove(Vertex player) and a.remove(String playerId) behavior was inconsistent
 
 ### [v2.2.4] - 2017-04-14 
 #### Added 

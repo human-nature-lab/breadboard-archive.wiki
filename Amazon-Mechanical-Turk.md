@@ -22,6 +22,7 @@ AMT players will occasionally not finish or start the game after joining. This m
 
 #### Paying players
 When an AMT worker is done with a game they need to submit the HIT in before they can get paid. Breadboard provides a default form for submitting HITs which can be assigned to the text property on a vertex when the game is complete. After the worker has submitted their HIT they will appear in AMT Dialog
+###### Example
 ```groovy
 finishStep = stepFactory.createStep()
 
@@ -33,3 +34,4 @@ finishStep.run = {
   }
 }
 ```
+For more information about the getSubmitForm method refer to the [Language Reference](Language-Reference#getSubmitForm).

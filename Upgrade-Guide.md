@@ -1,8 +1,12 @@
 # Upgrade Guide
 
-## v2.2.x to v2.3
-*Copying a v2.2.x database to v2.3.x will NOT work. Experiments will need to be migrated by hand.*
-1. Export existing experiments from v2.2.x and download these directories to your machine locally.
+## Migrating from v2.2 to v2.3
+You have two options for migrating existing experiments from v2.2 to v2.3: exporting your experiment using v2.2 and 
+importing your experiment using the v2.3 import feature, or copying your v2.2 database file into your installation
+of v2.3.
+
+### Export and import your experiment in v2.3
+1. Export your experiment from v2.2 existing experiments from v2.2.x and download these directories to your machine locally.
 2. Create a new version of breadboard by [downloading v2.3.0](http://breadboard.yale.edu/#install)
 3. Setup the new instance of breadboard 2.3
 4. Compress each of the experiments individually using Zip compression
