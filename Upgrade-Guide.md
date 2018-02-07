@@ -32,6 +32,7 @@ of v2.3.
 ### Breaking changes
 - Client graph and client HTML
 	- Both of these files were changed to make the client view work on mobile devices. These changes will likely break experiments with customizations to these files so they will not be imported from v2.2 to v2.3. Any customizations that have been made to these two files will need to be merged manually.
+	- See the specific changes to make in the “Upgrading Client HTML" and "Upgrading Client Graph” sections below.
 
 
 ### Minor changes
@@ -41,3 +42,69 @@ of v2.3.
 - Parameter min/max values are being enforced
 - Login link opens in new tab by default
 - Dialog buttons no longer disappear when they are open. Instead it behaves more like an OS task bar.
+
+### Upgrading Client HTML
+
+1. Change:
+```
+1       <div id="mainDiv" ng-controller="ClientCtrl">	
+```
+
+To:
+```
+1       <div class="main" id="mainDiv">
+```
+
+
+2. Change:
+```
+6    <div id="statusDiv" … ng-hide="client.player.dropped == true">
+7    <progressbar … </progressbar>
+8    </div>
+9    <div id="gameDiv">
+```
+
+To:
+```
+6    <div id="status" class="timers" 
+       ng-hide="client.player.dropped == true">
+7      <bb-timer 
+         ng-repeat="timer in client.player.timers | orderBy:'order'"
+         timer="timer">
+8      </bb-timer>
+9    </div>
+10   <div id="game" class="game">
+```
+
+### Upgrading Client Graph
+
+1. Change:
+```
+1    function Graph(w, h, clientId) {
+2  
+3      var width = (w == undefined) ? 600 : w;
+4      var height = (h == undefined) ? 600 : h;
+```
+
+To:
+```
+1    function Graph(clientId, parentElement) {
+2
+3      var width = parentElement ? parentElement.clientWidth : 600;
+4      var height = parentElement ? parentElement.clientHeight : 600;
+```
+
+2. Change:
+```
+14    var div = d3.select("#graph");
+15    var vis = div.append("svg:svg")
+16      .attr("width", width)
+17      .attr("height", height);
+```
+
+To:
+```
+14    var div = parentElement ? d3.select(parentElement) : d3.select("#graph");
+15    var vis = div.append("svg:svg")
+16      .attr("viewBox", "0 0 600 600");
+```
