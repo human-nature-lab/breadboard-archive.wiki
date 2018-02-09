@@ -76,6 +76,28 @@ To:
 10   <div id="game" class="game">
 ```
 
+3. Change:
+```
+19      <button ng-repeat="choice in childChoices |
+                           filter: {class: '!drop'}" 
+          class="{{choice.class}}" 
+          ng-click="makeChoice(choice.uid)" 
+          ng-disabled="choicesForm.$invalid">
+20                        {{choice.name}}
+```
+
+To:
+```
+19       <button ng-repeat="choice in childChoices | filter: {class: '!drop'}" 
+          class="{{choice.class}}" 
+          ng-click="makeChoice(choice.uid)" 
+          ng-disabled="choicesForm.$invalid || hasSelectedChoice">
+20         {{choice.name}} 
+21         <span ng-if="choice.wasSelected" 
+                 class="fa fa-spinner fa-spin"></span>
+```
+
+
 ### Upgrading Client Graph
 
 1. Change:
