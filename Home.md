@@ -1,3 +1,9 @@
+### breadboard v2.3.0 is out!
+
+You can find out what is new by looking at the [changelog](Release-History). 
+
+Go to the [migration guide](Migration-Guide) for the steps to migrate your project from v2.2 to v2.3. 
+
 ### breadboard is a software platform for developing and conducting experiments on networks using online participants.
 
 In fields as diverse as computational sociology, behavioral economics, and social psychology, researchers conduct experiments where they place participants in networks of their own design, with rules of interactions of their own devising, in order to play repeated games where participants' actions affect others they are connected with.

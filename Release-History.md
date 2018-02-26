@@ -1,4 +1,4 @@
-### [v2.3.0] - 2018-01-16
+### [v2.3.0] - 2018-02-26
 #### Added
 - Added module for administering AMT HITs within breadboard
 - Import and export experiments from the browser

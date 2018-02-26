@@ -1,3 +1,4 @@
+- [[Upgrading from v2.2 to v2.3|Upgrade-Guide]]
 - [[Home|Home]]
 - [[Frequently Asked Questions|FAQ]]
 - [[Installation|Installation]]
@@ -6,8 +7,7 @@
   - [[The Parameters Dialog|The-Parameters-Dialog]]
   - [[The Steps Dialog|The-Steps-Dialog]]
   - [[The Content Dialog|The-Content-Dialog]]
-  - [[The AMT Dialog|The-AMT-Dialog]]
-  - [[The AMT Assignments Dialog|The-AMT-Assignments-Dialog]]
+  - [[The AMT Dialog|The-AMT-Assignments-Dialog]]
 - **Scripting**
   - [[Language Reference|Language-Reference]]
   - [[Graph Algorithms|Graph-Algorithms]]
