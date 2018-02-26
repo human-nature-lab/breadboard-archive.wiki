@@ -2,7 +2,7 @@
 
 You can find out what is new by looking at the [changelog](Release-History). 
 
-Go to the [migration guide](Migration-Guide) for the steps to migrate your project from v2.2 to v2.3. 
+Go to the [upgrade guide](Upgrade-Guide) for the steps to migrate your project from v2.2 to v2.3. 
 
 ### breadboard is a software platform for developing and conducting experiments on networks using online participants.
 
