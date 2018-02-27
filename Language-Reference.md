@@ -23,7 +23,7 @@ The player actions object is represented by the global object ```a```. The playe
     - result: A closure that is run when the player clicks this button
     - event: (optional) The event to record in the experiment data if this choice is made, a map with the following key/value pairs:
       - name: A string identifying the event in the data
-      - data: A map with one or more key-value pairs
+      - data: A map with one or more key-value pairs where the keys and values are both (max 255 character) strings
     - class: (optional) A HTML class to apply to the button, allows for styling with CSS
 
 ###### Example
@@ -52,7 +52,7 @@ Record an event in the experiment data not associated with a player action.
 
 ###### Parameters
   - **eventName**: A string identifying the event in the data
-  - **data**: A map with one or more key-value pairs
+  - **data**: A map with one or more key-value pairs where the keys and values are both (max 255 character) strings
 
 ###### Example
 ```groovy
