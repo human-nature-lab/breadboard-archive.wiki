@@ -1,5 +1,5 @@
 ### Creating a HIT 
-The Create HIT options can be found in the [AMT dialog](The-AMT-Assignments-Dialog.md). Before creating a HIT you will have to properly [configure breadboard](Configuring-breadboard.md) with your AMT credentials
+The Create HIT options can be found in the [AMT dialog](The-AMT-Assignments-Dialog). Before creating a HIT you will have to properly [configure breadboard](Configuring-breadboard) with your AMT credentials
 
 Before submitting a HIT, make sure you have launched a new Experiment Instance using the Launch dialog. To submit a HIT to AMT fill out the form in the AMT dialog and click the "Create HIT" button:
 
