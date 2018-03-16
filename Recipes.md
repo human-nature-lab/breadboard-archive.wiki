@@ -209,6 +209,10 @@ g.V.each { v->
     <input type="number" class="param" min="1" max="10" name="numeric" ng-model="numeric" required>
   </div>
   <p><hr></p>
+  <div>
+    <input type="range" class="param" min="1" max="100" name="range" ng-model="range">
+  </div>
+  <p><hr></p>
   <p><strong>Checkboxes</strong></p>
   <div>
     <input type="checkbox" class="param" name="checkboxes" ng-model="dogs" value="dogs" ng-required="!cats && !fish && !birds && !other">
@@ -230,11 +234,22 @@ g.V.each { v->
     <ul>
       <li>Radio: ${params['radio']}</li>
       <li>Numeric: ${params['numeric']}</li>
+      <li>Range: ${params['range']}</li>
       <li>Checkboxes: ${params['checkboxes']}</li>
       <li>Textboxes: ${params['othertext']}</li>
     </ul>
     """.toString()
   }])
 }
+```
+
+Custom inputs don't support recording data using an event property on the choice so you’ll have to add a call to a.addEvent() in the result closure, example:
+
+```
+a.addEvent("RangeEvent", 
+  ["value":params['range'],
+     "pid":v.id
+  ]
+)
 ```
 
