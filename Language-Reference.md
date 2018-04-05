@@ -155,14 +155,19 @@ The collection of edges in the graph
 def aiBehavior = { ai->
   // Sanity check to make sure the AI actually has choices to make
   if (ai.getProperty("choices")) {
-    def choices = ai.getProperty("choices")
-    // Choose a random choice
-    def choice = choices[r.nextInt(choices.size())]
-    a.choose(choice.uid)
+    // A random delay is a good idea to make the AI
+    // appear more human and to avoid potential race conditions
+    def randomDelay = 1000 + r.nextInt(3000)
+    new Timer().runAfter(randomDelay) {
+      def choices = ai.getProperty("choices")
+      // Choose a random choice
+      def choice = choices[r.nextInt(choices.size())]
+      a.choose(choice.uid)
+    }
   }
 }
 // Add 20 AI players using the defined behavior
-a.addAI(a, 20, aiBehavior)
+g.addAI(a, 20, aiBehavior)
 ```
 
 ##### g.addVertices(n)
