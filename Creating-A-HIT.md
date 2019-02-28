@@ -3,7 +3,7 @@ The Create HIT options can be found in the [AMT dialog](The-AMT-Assignments-Dial
 
 Before submitting a HIT, make sure you have launched a new Experiment Instance using the Launch dialog. To submit a HIT to AMT fill out the form in the AMT dialog and click the "Create HIT" button:
 
-####Important Experiment Considerations
+#### Important Experiment Considerations
 
 * You need to make sure that you have provided a Submit form at the end of the task; otherwise, the workers will be unable to submit their assignments for approval. See the documentation on the [g.getSubmitForm method](Language-Reference#getSubmitForm) for information on how to generate this form.
 * You cannot guarantee that all workers will participate until the end of the task. Make sure you have implemented a procedure for dropping idle players. See the DropPlayerStep in the included PublicGoods game for an example.  
